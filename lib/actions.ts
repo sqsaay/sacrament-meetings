@@ -9,6 +9,7 @@ import {
 import type { SacramentMeeting } from '@/lib/types';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { requireAdminSession } from '@/lib/auth-utils';
 
 function isISODate(value: string): boolean {
   const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -152,6 +153,7 @@ export async function createMeeting(
   prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  await requireAdminSession();
   const parsed = MeetingFormSchema.safeParse(getRawMeetingFormData(formData));
   if (!parsed.success) {
     return {
@@ -178,6 +180,7 @@ export async function updateMeeting(
   prevState: MeetingFormState,
   formData: FormData,
 ): Promise<MeetingFormState> {
+  await requireAdminSession();
   validateId(id);
   const parsed = MeetingFormSchema.safeParse(getRawMeetingFormData(formData));
   if (!parsed.success) {
@@ -208,6 +211,7 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(id: number): Promise<void> {
+  await requireAdminSession();
   validateId(id);
   let deleted: boolean;
   try {

@@ -11,7 +11,10 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
   description: "The application helps bishoprics and branch leaders plan and review meeting agendas. It also allows members to view and print current and past programs. The application tracks announcements, prayers, ward business, hymns, musical numbers, and speakers.",
 };
 

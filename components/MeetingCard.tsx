@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { deleteMeeting } from '@/lib/actions';
+import { Suspense } from 'react';
+import MeetingAdminActions from './MeetingAdminActions';
 import { getFormattedDate } from '../lib/date';
 import type { SacramentMeeting } from '../lib/types';
 
@@ -26,15 +27,9 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
           </dl>
         </div>
       </Link>
-      <form action={deleteMeeting.bind(null, meeting.id)} className="meeting-card-actions">
-        <button
-          type="submit"
-          className="meeting-delete-button"
-          aria-label={`Delete the meeting on ${date}`}
-        >
-          Delete
-        </button>
-      </form>
+      <Suspense fallback={null}>
+        <MeetingAdminActions meetingId={meeting.id} />
+      </Suspense>
     </article>
   );
 }
