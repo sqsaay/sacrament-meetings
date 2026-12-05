@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { getFormattedDate } from '../lib/date';
 import NavLinks, { NavLinksFallback } from './NavLinks';
+import AuthControls from './AuthControls';
 
 async function CurrentDate() {
   await connection();
@@ -23,9 +24,20 @@ export default function Header() {
             </Suspense>
           </p>
         </div>
-        <Suspense fallback={<NavLinksFallback />}>
-          <NavLinks />
-        </Suspense>
+        <div className="header-actions">
+          <Suspense
+            fallback={
+              <Link className="auth-control-link" href="/login">
+                Sign in
+              </Link>
+            }
+          >
+            <AuthControls />
+          </Suspense>
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

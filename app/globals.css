@@ -46,6 +46,33 @@
   position: relative;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-control-link,
+.auth-control-button {
+  color: inherit;
+  font: inherit;
+  text-underline-offset: 4px;
+}
+
+.auth-control-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
 .site-nav {
   position: absolute;
   z-index: 10;
@@ -320,7 +347,15 @@ body {
 
 .meeting-card-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.meeting-edit-link {
+  color: inherit;
+  text-underline-offset: 3px;
   border-top: 1px solid var(--border);
   padding: 0.65rem 1rem;
 }
@@ -685,6 +720,76 @@ body {
   width: min(100%, 960px);
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
+}
+
+.auth-page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 3rem 1.5rem;
+}
+
+.auth-card {
+  width: min(100%, 440px);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 12px 28px rgb(52 42 31 / 8%);
+}
+
+.auth-card h1 {
+  margin: 0.4rem 0 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.auth-form > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.auth-form input {
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--foreground);
+  font: inherit;
+}
+
+.auth-form input:focus-visible {
+  border-color: var(--accent);
+  outline: 3px solid rgb(189 77 33 / 20%);
+}
+
+.auth-form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.auth-error {
+  margin: 0;
+  color: #a42b1b;
 }
 
 .meeting-form-page h1 {

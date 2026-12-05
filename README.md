@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Authentication
+
+Meeting creation, editing, and deletion are restricted to one administrator using Auth.js credentials.
+
+1. Generate an Auth.js secret with `npx auth secret`.
+2. Generate a bcrypt password hash (replace the sample password):
+
+   ```bash
+   node -e "require('bcryptjs').hash('replace-with-a-strong-password', 12).then(console.log)"
+   ```
+
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
